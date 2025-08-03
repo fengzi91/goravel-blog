@@ -1,0 +1,39 @@
+version: '3'
+
+services:
+  # goravel:
+  #   build:
+  #     context: .
+  #   ports:
+  #     - '3000:3000'
+  #   restart: always
+
+  postgres:
+    image: postgres:15
+    ports:
+      - '5432:5432'
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: goravel
+    restart: always
+    volumes:
+      - 'postgres_data:/var/lib/postgresql/data'
+    networks:
+      - goravel-network
+
+  redis:
+    image: redis:7
+    ports:
+      - '6379:6379'
+    restart: always
+    networks:
+      - goravel-network
+
+networks:
+  goravel-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local

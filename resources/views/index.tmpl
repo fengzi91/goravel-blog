@@ -1,0 +1,44 @@
+{{ define "index.tmpl" }}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ .csrf_token }}">
+    
+    <title>{{ .title }}</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/app.css">
+    
+    <!-- Inertia Data -->
+    <script>
+        window.Inertia = {
+            component: '{{ .component }}',
+            props: {{ .props_json }},
+            url: '{{ .url }}',
+            version: '{{ .version }}'
+        };
+    </script>
+</head>
+<body class="font-sans antialiased">
+    <div id="app" data-page="{{ .page_json }}"></div>
+    
+    <!-- Scripts -->
+    <script src="/js/app.js" defer></script>
+    
+    <!-- Vite Dev Server (开发环境) -->
+    {{ if .dev_mode }}
+    <script type="module" src="http://127.0.0.1:5173/@vite/client"></script>
+    <script type="module" src="http://localhost:5173/resources/js/app.tsx"></script>
+    {{ end }}
+</body>
+</html>
+{{ end }}
